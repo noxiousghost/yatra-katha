@@ -21,27 +21,6 @@ export default function HeroGradient() {
 
   return (
     <>
-      {/* Subtle grid lines like Mivon .lines */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          borderLeft: '1px solid rgba(255,255,255,0.04)',
-          borderRight: '1px solid rgba(255,255,255,0.04)',
-          left: '5%',
-          right: '5%',
-        }}
-      >
-        <div
-          className="absolute inset-y-0"
-          style={{
-            left: '33%',
-            borderLeft: '1px solid rgba(255,255,255,0.04)',
-            borderRight: '1px solid rgba(255,255,255,0.04)',
-            width: '34%',
-          }}
-        />
-      </div>
-
       {/* Floating accent blobs — parallax via mousemove */}
       <div
         ref={dotsRef}
