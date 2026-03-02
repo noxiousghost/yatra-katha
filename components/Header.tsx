@@ -23,7 +23,7 @@ export default function Header() {
     <header
       className={`fixed w-full top-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'bg-[#161616]/90 backdrop-blur-md border-b border-white/10'
+          ? 'bg-[#161616]/90 backdrop-blur-md'
           : 'bg-transparent'
       }`}
     >
