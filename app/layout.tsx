@@ -1,10 +1,10 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Funnel_Display, Mona_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans, Mona_Sans } from 'next/font/google';
 import Header from '@/components/Header';
 import SmoothScroll from '@/components/SmoothScroll';
 
-const funnelDisplay = Funnel_Display({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-display',
@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${funnelDisplay.variable} ${monaSans.variable}`}
+      className={`${plusJakartaSans.variable} ${monaSans.variable}`}
     >
       <body>
         <SmoothScroll>

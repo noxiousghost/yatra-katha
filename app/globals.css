@@ -11,7 +11,7 @@
   --color-accent: #ddf160;
   --color-accent-2: #9f8be7;
 
-  --font-display: var(--font-display, 'Funnel Display', sans-serif);
+  --font-display: var(--font-display, 'Plus Jakarta Sans', sans-serif);
   --font-body: var(--font-body, 'Mona Sans', sans-serif);
 }
 
@@ -41,7 +41,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display, 'Funnel Display', sans-serif);
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
   font-weight: 700;
   line-height: 1.05;
 }

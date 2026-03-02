@@ -33,11 +33,8 @@ export default function Home() {
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative min-h-screen flex flex-col justify-center max-w-[1320px] mx-auto px-6 pt-28 pb-20">
         <ScrollReveal delay={0.05}>
-          <span className="sec-label mb-8 block">
-            Personal Blog &amp; Portfolio
-          </span>
+          <span className="sec-label mb-8 block">Jindagi muji kera jasto</span>
         </ScrollReveal>
-
         <ScrollReveal delay={0.1}>
           <h1 className="font-display text-[clamp(3.5rem,10vw,8rem)] font-bold leading-[0.95] tracking-tight mb-8">
             <span className="text-white/40">Hi, I&apos;m a</span>
@@ -116,10 +113,9 @@ export default function Home() {
             </div>
           </div>
         </ScrollReveal>
-
         <div className="absolute bottom-10 left-6 flex items-center gap-3 text-white/30 text-xs tracking-widest uppercase">
           <div className="w-8 h-px bg-white/20" />
-          Scroll
+          huda ni sukha chaina nahuda ni chaina
         </div>
       </section>
 
