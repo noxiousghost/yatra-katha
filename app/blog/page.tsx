@@ -12,30 +12,8 @@ export default function BlogPage() {
 
   return (
     <div className="bg-[#161616] min-h-screen">
-      {/* ── Page Hero ───────────────────────────────────── */}
-      <header className="max-w-[1320px] mx-auto px-6 pt-40 pb-20">
-        <div className="flex flex-col lg:flex-row lg:items-end gap-8">
-          <div className="lg:w-2/12">
-            <span className="sec-label pt-2 block">Our Blog</span>
-          </div>
-          <div className="lg:w-10/12">
-            <ScrollReveal>
-              <h1 className="font-display text-[clamp(2.5rem,8vw,5rem)] font-bold leading-[0.95] text-white">
-                Writing about design, code
-                <br />
-                <span className="text-white/30">
-                  and everything in between.
-                </span>
-              </h1>
-            </ScrollReveal>
-          </div>
-        </div>
-      </header>
-
-      <div className="border-t border-white/10" />
-
       {/* ── Posts + Sidebar ─────────────────────────────── */}
-      <div className="max-w-[1320px] mx-auto px-6 py-20">
+      <div className="max-w-[1320px] mx-auto px-6 pt-40 pb-20">
         <div className="flex flex-col lg:flex-row gap-16">
           {/* Main posts — 8 cols */}
           <main className="lg:w-8/12">
