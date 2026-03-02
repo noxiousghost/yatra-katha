@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import ScrollReveal from '@/components/ScrollReveal';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -58,134 +59,162 @@ export default function Contact() {
   };
 
   return (
-    <div className="bg-black min-h-screen pt-32 pb-20">
-      <div className="max-w-2xl mx-auto px-4">
-        <div className="mb-12 animate-fade-in">
-          <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-gray-400 to-gray-600 bg-clip-text text-transparent mb-4">
-            Get in Touch
-          </h1>
-          <p className="text-xl text-gray-400">
-            {`Have a project in mind? Let's talk about it. Fill out the form below and I'll get back to you as soon as possible.`}
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          <div className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-6 animate-fade-in" style={{ animationDelay: '100ms' }}>
-            <div className="text-2xl mb-3">✉️</div>
-            <h3 className="text-white font-bold mb-2">Email</h3>
-            <a href="mailto:hello@example.com" className="text-gray-400 hover:text-white transition-colors">
-              hello@example.com
-            </a>
+    <div className="bg-[#161616] min-h-screen">
+      {/* ── Header ──────────────────────────────────────── */}
+      <header className="max-w-[1320px] mx-auto px-6 pt-40 pb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end gap-8">
+          <div className="lg:w-2/12">
+            <span className="sec-label pt-2 block">Contact</span>
           </div>
-
-          <div className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-6 animate-fade-in" style={{ animationDelay: '200ms' }}>
-            <div className="text-2xl mb-3">💼</div>
-            <h3 className="text-white font-bold mb-2">LinkedIn</h3>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors">
-              LinkedIn Profile
-            </a>
-          </div>
-
-          <div className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-6 animate-fade-in" style={{ animationDelay: '300ms' }}>
-            <div className="text-2xl mb-3">💻</div>
-            <h3 className="text-white font-bold mb-2">GitHub</h3>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors">
-              GitHub Profile
-            </a>
+          <div className="lg:w-10/12">
+            <ScrollReveal>
+              <h1 className="font-display text-[clamp(2.5rem,8vw,5rem)] font-bold leading-[0.95] text-white">
+                Have an idea?
+                <br />
+                <span className="text-white/30">
+                  Let&apos;s bring it to life.
+                </span>
+              </h1>
+            </ScrollReveal>
           </div>
         </div>
+      </header>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-8 space-y-6 animate-fade-in"
-          style={{ animationDelay: '400ms' }}
-        >
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-white transition-colors"
-                placeholder="Your name"
-              />
-            </div>
+      <div className="border-t border-white/10" />
 
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-white transition-colors"
-                placeholder="your@email.com"
-              />
-            </div>
+      {/* ── Content ─────────────────────────────────────── */}
+      <div className="max-w-[1320px] mx-auto px-6 py-24">
+        <div className="flex flex-col lg:flex-row gap-16">
+          <div className="lg:w-8/12">
+            <ScrollReveal delay={0.1}>
+              <form onSubmit={handleSubmit} className="space-y-10">
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="space-y-3">
+                    <label htmlFor="name" className="sec-label text-white/40 block">Your Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="John Doe"
+                      className="w-full bg-transparent border-b border-white/10 py-4 text-white font-body text-lg outline-none focus:border-[#DDF160] transition-colors placeholder:text-white/10"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <label htmlFor="email" className="sec-label text-white/40 block">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="hello@example.com"
+                      className="w-full bg-transparent border-b border-white/10 py-4 text-white font-body text-lg outline-none focus:border-[#DDF160] transition-colors placeholder:text-white/10"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label htmlFor="subject" className="sec-label text-white/40 block">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    placeholder="Project Inquiry"
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-white font-body text-lg outline-none focus:border-[#DDF160] transition-colors placeholder:text-white/10"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <label htmlFor="message" className="sec-label text-white/40 block">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows={4}
+                    placeholder="Tell me about your project..."
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-white font-body text-lg outline-none focus:border-[#DDF160] transition-colors placeholder:text-white/10 resize-none"
+                  />
+                </div>
+
+                <div className="pt-6">
+                  <button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="btn-arrow btn-arrow-accent text-base"
+                  >
+                    <span>{status === 'loading' ? 'Sending...' : 'Send Message'}</span>
+                    <span className="arrow-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+
+                {status === 'success' && (
+                  <p className="text-[#DDF160] font-body text-sm animate-reveal">{message}</p>
+                )}
+                {status === 'error' && (
+                  <p className="text-red-400 font-body text-sm animate-reveal">{message}</p>
+                )}
+              </form>
+            </ScrollReveal>
           </div>
 
-          <div>
-            <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
-              Subject
-            </label>
-            <input
-              type="text"
-              id="subject"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-white transition-colors"
-              placeholder="What's this about?"
-            />
-          </div>
+          <aside className="lg:w-4/12">
+            <ScrollReveal delay={0.2}>
+              <div className="sticky top-28 space-y-12">
+                <div>
+                  <h6 className="sec-label mb-6">Contact Info</h6>
+                  <div className="space-y-6">
+                    <div className="group">
+                      <span className="block text-white/30 text-xs font-body uppercase tracking-widest mb-2">Email</span>
+                      <a href="mailto:hello@example.com" className="font-display text-xl font-bold text-white group-hover:text-[#DDF160] transition-colors">
+                        hello@example.com
+                      </a>
+                    </div>
+                    <div className="group">
+                      <span className="block text-white/30 text-xs font-body uppercase tracking-widest mb-2">Location</span>
+                      <span className="font-display text-xl font-bold text-white">
+                        Global / Remote
+                      </span>
+                    </div>
+                  </div>
+                </div>
 
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              rows={6}
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-white transition-colors resize-none"
-              placeholder="Tell me about your project..."
-            />
-          </div>
-
-          {status === 'success' && (
-            <div className="bg-green-900/30 border border-green-700 rounded-lg p-4">
-              <p className="text-green-300">{message}</p>
-            </div>
-          )}
-
-          {status === 'error' && (
-            <div className="bg-red-900/30 border border-red-700 rounded-lg p-4">
-              <p className="text-red-300">{message}</p>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={status === 'loading'}
-            className="w-full px-8 py-4 rounded-lg bg-gradient-to-r from-white to-gray-300 text-black font-bold hover:from-gray-100 hover:to-gray-200 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105"
-          >
-            {status === 'loading' ? 'Sending...' : 'Send Message'}
-          </button>
-        </form>
+                <div>
+                  <h6 className="sec-label mb-6">Socials</h6>
+                  <div className="flex flex-col gap-4">
+                    {['LinkedIn', 'Twitter', 'GitHub', 'Instagram'].map((social) => (
+                      <a
+                        key={social}
+                        href="#"
+                        className="flex items-center justify-between group py-2 border-b border-white/5"
+                      >
+                        <span className="text-white/60 group-hover:text-white transition-colors font-body">{social}</span>
+                        <span className="text-[#DDF160] opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
+                          ↗
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </aside>
+        </div>
       </div>
     </div>
   );
