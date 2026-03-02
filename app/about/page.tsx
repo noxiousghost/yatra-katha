@@ -1,3 +1,5 @@
+import ScrollReveal from '@/components/ScrollReveal';
+
 export const metadata = {
   title: 'About',
   description: 'Learn more about me and my expertise',
@@ -11,99 +13,123 @@ export default function About() {
   ];
 
   return (
-    <div className="bg-black min-h-screen pt-32 pb-20">
-      <div className="max-w-4xl mx-auto px-4">
-        <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-gray-400 to-gray-600 bg-clip-text text-transparent mb-8 animate-fade-in">
-          About Me
-        </h1>
-
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          <div className="md:col-span-2 space-y-6">
-            <section className="animate-fade-in" style={{ animationDelay: '100ms' }}>
-              <h2 className="text-2xl font-bold text-white mb-4">Who I Am</h2>
-              <p className="text-gray-400 leading-relaxed">
-                {`I'm a passionate full-stack developer with a focus on creating beautiful, performant web applications.`}
-                With experience in modern web technologies and a keen eye for user experience, I transform ideas into
-                interactive digital products.
-              </p>
-            </section>
-
-            <section className="animate-fade-in" style={{ animationDelay: '200ms' }}>
-              <h2 className="text-2xl font-bold text-white mb-4">My Journey</h2>
-              <p className="text-gray-400 leading-relaxed">
-                {`Started as a self-taught developer, I've grown into a proficient full-stack engineer. Over the years,
-                I've worked on diverse projects ranging from small startups to larger applications, constantly learning`}
-                and adapting to new technologies and best practices.
-              </p>
-            </section>
-
-            <section className="animate-fade-in" style={{ animationDelay: '300ms' }}>
-              <h2 className="text-2xl font-bold text-white mb-4">What I Do</h2>
-              <p className="text-gray-400 leading-relaxed">
-                I specialize in building responsive, accessible web applications with a focus on performance and user
-                experience. From design to deployment, I handle all aspects of web development to deliver complete solutions.
-              </p>
-            </section>
+    <div className="bg-[#161616] min-h-screen">
+      {/* ── Header ──────────────────────────────────────── */}
+      <header className="max-w-[1320px] mx-auto px-6 pt-40 pb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end gap-8">
+          <div className="lg:w-2/12">
+            <span className="sec-label pt-2 block">About Me</span>
           </div>
-
-          <div className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-6 h-fit animate-fade-in" style={{ animationDelay: '100ms' }}>
-            <h3 className="text-xl font-bold text-white mb-4">Quick Facts</h3>
-            <ul className="space-y-3 text-gray-400">
-              <li className="flex items-start gap-2">
-                <span className="text-white mt-1">•</span>
-                <span>Based in a distributed manner</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-white mt-1">•</span>
-                <span>5+ years of development experience</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-white mt-1">•</span>
-                <span>Full-stack web development specialist</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-white mt-1">•</span>
-                <span>Always learning and exploring new tech</span>
-              </li>
-            </ul>
+          <div className="lg:w-10/12">
+            <ScrollReveal>
+              <h1 className="font-display text-[clamp(2.5rem,8vw,5rem)] font-bold leading-[0.95] text-white">
+                Building digital experiences
+                <br />
+                <span className="text-white/30">
+                  with purpose and precision.
+                </span>
+              </h1>
+            </ScrollReveal>
           </div>
         </div>
+      </header>
 
-        <section className="mb-16 animate-fade-in" style={{ animationDelay: '400ms' }}>
-          <h2 className="text-3xl font-bold text-white mb-8">Skills & Expertise</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {skills.map((skillGroup, index) => (
-              <div
-                key={skillGroup.category}
-                className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-6 hover:border-gray-700 transition-all duration-300 hover:shadow-lg hover:shadow-white/10"
-                style={{ animationDelay: `${500 + index * 100}ms` }}
-              >
-                <h3 className="text-xl font-bold text-white mb-4">{skillGroup.category}</h3>
-                <ul className="space-y-2">
-                  {skillGroup.items.map((skill) => (
-                    <li key={skill} className="text-gray-400 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-gray-500 rounded-full" />
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
+      <div className="border-t border-white/10" />
+
+      {/* ── Content ─────────────────────────────────────── */}
+      <div className="max-w-[1320px] mx-auto px-6 py-24">
+        <div className="flex flex-col lg:flex-row gap-16">
+          <div className="lg:w-8/12 space-y-20">
+            <ScrollReveal delay={0.1}>
+              <div className="grid md:grid-cols-2 gap-12">
+                <div className="space-y-6">
+                  <h2 className="font-display text-3xl font-bold text-white leading-tight">
+                    Who I Am
+                  </h2>
+                  <p className="text-white/50 font-body leading-relaxed text-lg">
+                    {`I'm a passionate full-stack developer with a focus on creating beautiful, performant web applications. With experience in modern web technologies and a keen eye for user experience, I transform ideas into interactive digital products.`}
+                  </p>
+                </div>
+                <div className="space-y-6">
+                  <h2 className="font-display text-3xl font-bold text-white leading-tight">
+                    My Journey
+                  </h2>
+                  <p className="text-white/50 font-body leading-relaxed text-lg">
+                    {`Started as a self-taught developer, I've grown into a proficient full-stack engineer. Over the years, I've worked on diverse projects ranging from small startups to larger applications, constantly learning and adapting.`}
+                  </p>
+                </div>
               </div>
-            ))}
-          </div>
-        </section>
+            </ScrollReveal>
 
-        <section className="bg-gradient-to-br from-gray-900 via-gray-950 to-black border border-gray-800 rounded-2xl p-12 text-center animate-fade-in" style={{ animationDelay: '800ms' }}>
-          <h2 className="text-3xl font-bold text-white mb-4">{`Let's Work Together`}</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-            {`I'm always interested in hearing about new projects and opportunities. Feel free to reach out if you'd like to collaborate.`}
-          </p>
-          <a
-            href="/contact"
-            className="inline-block px-8 py-4 rounded-full bg-white text-black font-bold hover:bg-gray-200 transition-all duration-300 hover:scale-110"
-          >
-            Get in Touch
-          </a>
-        </section>
+            <ScrollReveal delay={0.2}>
+              <div className="bg-[#1c1c1c] rounded-[40px] p-12 border border-white/5">
+                <h2 className="font-display text-4xl font-bold text-white mb-12">
+                  Skills & Expertise
+                </h2>
+                <div className="grid md:grid-cols-3 gap-12">
+                  {skills.map((skillGroup) => (
+                    <div key={skillGroup.category} className="space-y-6">
+                      <h3 className="sec-label text-[#DDF160] opacity-100">
+                        {skillGroup.category}
+                      </h3>
+                      <ul className="space-y-3">
+                        {skillGroup.items.map((skill) => (
+                          <li key={skill} className="text-white/70 font-body flex items-center gap-3">
+                            <span className="w-1.5 h-1.5 bg-[#DDF160]/40 rounded-full" />
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          <aside className="lg:w-4/12">
+            <ScrollReveal delay={0.3}>
+              <div className="sticky top-28 space-y-10">
+                <div className="bg-[#1c1c1c] rounded-3xl p-8 border border-white/5">
+                  <h6 className="sec-label mb-6 text-white">Quick Facts</h6>
+                  <ul className="space-y-5">
+                    {[
+                      'Based in a distributed manner',
+                      '5+ years of experience',
+                      'Full-stack specialist',
+                      'Tech explorer',
+                    ].map((fact) => (
+                      <li key={fact} className="flex items-start gap-4 text-white/50 font-body text-sm">
+                        <span className="text-[#DDF160] mt-1">→</span>
+                        {fact}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-[#DDF160] rounded-3xl p-8 text-[#161616]">
+                  <h3 className="font-display text-2xl font-bold mb-4">
+                    Let&apos;s Work Together
+                  </h3>
+                  <p className="font-body text-sm mb-8 opacity-80 leading-relaxed">
+                    Always interested in hearing about new projects and opportunities.
+                  </p>
+                  <a href="/contact" className="btn-arrow w-full justify-between !border-[#161616]/20 !text-[#161616] hover:!bg-[#161616] hover:!text-white">
+                    <span>Get in Touch</span>
+                    <span className="arrow-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
+          </aside>
+        </div>
       </div>
     </div>
   );
