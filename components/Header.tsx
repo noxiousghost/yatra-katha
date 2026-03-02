@@ -22,22 +22,22 @@ export default function Header() {
   return (
     <header
       className={`fixed w-full top-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-[#161616]/90 backdrop-blur-md'
-          : 'bg-transparent'
+        isScrolled ? 'bg-[#161616]/90 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <nav className="max-w-[1320px] mx-auto px-6 py-5 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="font-display text-xl font-bold tracking-tight text-white hover:text-[#DDF160] transition-colors duration-300"
-        >
-          <span className="text-[#DDF160]">.</span>blog
-        </Link>
+        {/* Logo — Left */}
+        <div className="flex-1">
+          <Link
+            href="/"
+            className="font-display text-xl font-bold tracking-tight text-white hover:text-[#DDF160] transition-colors duration-300"
+          >
+            <span className="text-[#DDF160]">.</span>blog
+          </Link>
+        </div>
 
         {/* Desktop links — center */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center justify-center gap-10 flex-1">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -49,68 +49,37 @@ export default function Header() {
           ))}
         </div>
 
-        {/* Contact CTA */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link href="/contact" className="btn-arrow text-sm">
-            <span>Contact</span>
-            <span className="arrow-icon">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path
-                  d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path
-                  d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </Link>
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-white p-2 border border-white/20 rounded-lg"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        {/* Right side — Empty on desktop for centering, Hamburger on mobile */}
+        <div className="flex-1 flex justify-end">
+          <button
+            className="md:hidden text-white p-2 border border-white/20 rounded-lg"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
           >
-            {menuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {menuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -126,13 +95,6 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="text-lg font-display text-white/80 hover:text-[#DDF160] transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contact
-          </Link>
         </div>
       )}
     </header>
