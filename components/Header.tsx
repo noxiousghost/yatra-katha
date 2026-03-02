@@ -42,16 +42,9 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="relative text-sm font-body font-medium text-white/70 hover:text-white transition-colors duration-300 group"
+              className="text-sm font-body font-medium text-white/70 hover:text-white transition-colors duration-300"
             >
-              <span className="block overflow-hidden h-[1.2em]">
-                <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                  {link.label}
-                </span>
-                <span className="block absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full">
-                  {link.label}
-                </span>
-              </span>
+              {link.label}
             </Link>
           ))}
         </div>
