@@ -1,16 +1,29 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Funnel_Display, Mona_Sans } from 'next/font/google';
 import Header from '@/components/Header';
+import SmoothScroll from '@/components/SmoothScroll';
 
-const inter = Inter({ subsets: ['latin'] });
+const funnelDisplay = Funnel_Display({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const monaSans = Mona_Sans({
+  subsets: ['latin'],
+  weight: ['200', '300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-body',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
-    default: 'Portfolio & Blog',
-    template: '%s | Portfolio',
+    default: 'Blog',
+    template: '%s | Blog',
   },
-  description: 'A modern portfolio and blog about web development, TypeScript, React, and modern JavaScript frameworks',
+  description: 'Thoughts, stories, and ideas about web development and design.',
 };
 
 export default function RootLayout({
@@ -19,10 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-black text-white`}>
-        <Header />
-        {children}
+    <html
+      lang="en"
+      className={`${funnelDisplay.variable} ${monaSans.variable}`}
+    >
+      <body>
+        <SmoothScroll>
+          <Header />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -1,106 +1,275 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { getAllPosts } from '@/lib/posts';
 import HeroGradient from '@/components/HeroGradient';
+import ScrollReveal from '@/components/ScrollReveal';
+import Marquee from '@/components/Marquee';
+
+const marqueeItems = [
+  'Writing',
+  '✦',
+  'Code',
+  '✦',
+  'Design',
+  '✦',
+  'Ideas',
+  '✦',
+  'Development',
+  '✦',
+  'React',
+  '✦',
+  'Next.js',
+  '✦',
+  'TypeScript',
+  '✦',
+];
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
 
   return (
-    <div className="bg-black min-h-screen">
+    <div className="bg-[#161616] min-h-screen">
       <HeroGradient />
 
-      <main className="relative max-w-6xl mx-auto px-4 pt-32">
-        <section className="min-h-screen flex flex-col items-center justify-center mb-20">
-          <div className="text-center space-y-8 animate-fade-in">
-            <div className="inline-block">
-              <h1 className="text-7xl md:text-8xl font-bold bg-gradient-to-r from-white via-gray-400 to-gray-600 bg-clip-text text-transparent leading-tight">
-                {`Hello, I'm a Developer`}
-              </h1>
-            </div>
-            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              Building beautiful, performant web experiences with modern technologies
+      {/* ── Hero ─────────────────────────────────────────── */}
+      <section className="relative min-h-screen flex flex-col justify-center max-w-[1320px] mx-auto px-6 pt-28 pb-20">
+        <ScrollReveal delay={0.05}>
+          <span className="sec-label mb-8 block">
+            Personal Blog &amp; Portfolio
+          </span>
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.1}>
+          <h1 className="font-display text-[clamp(3.5rem,10vw,8rem)] font-bold leading-[0.95] tracking-tight mb-8">
+            <span className="text-white/40">Hi, I&apos;m a</span>
+            <br />
+            <span className="text-white">Developer</span>
+            <br />
+            <span className="text-[#DDF160]">&amp; Writer.</span>
+          </h1>
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.2}>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8 mt-6">
+            <p className="text-white/60 text-lg leading-relaxed max-w-sm font-body">
+              Building beautiful web experiences and sharing what I learn along
+              the way.
             </p>
-
-            <div className="flex gap-6 justify-center pt-8">
-              <Link
-                href="/blog"
-                className="px-8 py-4 rounded-full bg-gradient-to-r from-white to-gray-300 text-black font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-white/20"
-              >
-                Read My Blog
+            <div className="flex items-center gap-4">
+              <Link href="/blog" className="btn-arrow btn-arrow-accent">
+                <span>Read Blog</span>
+                <span className="arrow-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path
+                      d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path
+                      d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </Link>
-              <Link
-                href="/contact"
-                className="px-8 py-4 rounded-full border-2 border-white text-white font-bold transition-all duration-300 hover:bg-white hover:text-black hover:scale-110"
-              >
-                Get in Touch
+              <Link href="/about" className="btn-arrow">
+                <span>About Me</span>
+                <span className="arrow-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path
+                      d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path
+                      d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </Link>
-            </div>
-
-            <div className="pt-16 text-gray-500 animate-bounce">
-              <svg className="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
             </div>
           </div>
-        </section>
+        </ScrollReveal>
 
-        <section className="py-20 mb-20">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-4xl font-bold text-white">Latest Articles</h2>
-            <Link
-              href="/blog"
-              className="text-gray-400 hover:text-white transition-colors duration-300 flex items-center gap-2"
+        <div className="absolute bottom-10 left-6 flex items-center gap-3 text-white/30 text-xs tracking-widest uppercase">
+          <div className="w-8 h-px bg-white/20" />
+          Scroll
+        </div>
+      </section>
+
+      {/* ── Marquee Strip ────────────────────────────────── */}
+      <div className="bord-bottom border-t border-white/10 py-6 overflow-hidden">
+        <Marquee speed={28} className="opacity-30">
+          {marqueeItems.map((item, i) => (
+            <span
+              key={`marquee-${item}-${i}`}
+              className="font-display text-lg font-medium px-8 whitespace-nowrap text-white"
             >
-              View all <span className="text-xl">→</span>
+              {item}
+            </span>
+          ))}
+        </Marquee>
+      </div>
+
+      {/* ── Latest Posts ─────────────────────────────────── */}
+      <section className="max-w-[1320px] mx-auto px-6 py-32">
+        <ScrollReveal>
+          <div className="flex items-end justify-between mb-16 pb-6 bord-bottom">
+            <div>
+              <span className="sec-label mb-3 block">Latest Writing</span>
+              <h2 className="font-display text-[clamp(2rem,6vw,4rem)] font-bold text-white leading-tight">
+                <span className="text-white/40">Recent</span> Articles
+              </h2>
+            </div>
+            <Link href="/blog" className="btn-arrow hidden sm:inline-flex">
+              <span>View All</span>
+              <span className="arrow-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path
+                    d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path
+                    d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </Link>
           </div>
+        </ScrollReveal>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post, index) => (
-              <article
-                key={post.slug}
-                className="group bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-lg p-6 hover:border-gray-700 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-white/10 animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <Link href={`/blog/${post.slug}`} className="block">
-                  <time className="text-sm text-gray-500">
-                    {new Date(post.date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })}
-                  </time>
-                  <h3 className="text-xl font-bold text-white mt-3 mb-3 group-hover:text-gray-300 transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="text-gray-400 leading-relaxed">{post.excerpt}</p>
-                  <div className="mt-4 text-white font-medium flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    Read more <span>→</span>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post, index) => {
+            const date = new Date(post.date);
+            const day = date.toLocaleDateString('en-US', { day: '2-digit' });
+            const month = date
+              .toLocaleDateString('en-US', { month: 'short' })
+              .toUpperCase();
+
+            return (
+              <ScrollReveal key={post.slug} delay={index * 0.1}>
+                <article className="group">
+                  <Link href={`/blog/${post.slug}`}>
+                    <div className="blog-img-wrap h-[280px] mb-5 bg-[#1c1c1c]">
+                      <div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] to-[#252525] flex items-center justify-center">
+                        <span className="font-display text-6xl font-bold text-white/5">
+                          {post.title.charAt(0)}
+                        </span>
+                      </div>
+                      <div className="date-badge">
+                        <span className="day">{day}</span>
+                        <span className="month">{month}</span>
+                      </div>
+                    </div>
+                  </Link>
+
+                  <div className="flex items-center gap-4 text-xs text-white/40 mb-3 font-body uppercase tracking-wide">
+                    <span>{post.author || 'Author'}</span>
+                    <span>·</span>
+                    <span>{post.tags?.[0] || 'Dev'}</span>
                   </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
 
-        <section className="py-20 mb-20">
-          <div className="bg-gradient-to-br from-gray-900 via-gray-950 to-black border border-gray-800 rounded-2xl p-12 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">
-              Building the Web, One Project at a Time
+                  <h3 className="font-display text-xl font-bold text-white leading-tight group-hover:text-[#DDF160] transition-colors duration-300">
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h3>
+                </article>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+
+        {posts.length === 0 && (
+          <p className="text-white/40 text-center py-20">
+            No posts yet — add markdown files to <code>content/posts/</code>
+          </p>
+        )}
+      </section>
+
+      {/* ── CTA Footer Strip ─────────────────────────────── */}
+      <section className="border-t border-white/10 max-w-[1320px] mx-auto px-6 py-24">
+        <ScrollReveal>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
+            <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight">
+              <span className="text-white/40">Got something</span>
+              <br />
+              to discuss?
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-              I specialize in creating responsive, performant web applications using modern JavaScript frameworks and design principles.
-            </p>
             <Link
-              href="/about"
-              className="inline-block px-6 py-3 rounded-full border-2 border-white text-white font-medium hover:bg-white hover:text-black transition-all duration-300 hover:scale-105"
+              href="/contact"
+              className="btn-arrow btn-arrow-accent text-base shrink-0"
             >
-              Learn More About Me
+              <span>Get In Touch</span>
+              <span className="arrow-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path
+                    d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path
+                    d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </Link>
           </div>
-        </section>
-      </main>
+        </ScrollReveal>
+      </section>
     </div>
   );
 }

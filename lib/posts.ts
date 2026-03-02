@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import matter from 'gray-matter';
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
@@ -10,6 +10,7 @@ export interface PostMetadata {
   excerpt: string;
   slug: string;
   author?: string;
+  tags?: string[];
 }
 
 export interface Post extends PostMetadata {
@@ -21,7 +22,9 @@ export function getPostSlugs(): string[] {
     return [];
   }
   const files = fs.readdirSync(postsDirectory);
-  return files.filter(file => file.endsWith('.md') || file.endsWith('.mdx')).map(file => file.replace(/\.mdx?$/, ''));
+  return files
+    .filter((file) => file.endsWith('.md') || file.endsWith('.mdx'))
+    .map((file) => file.replace(/\.mdx?$/, ''));
 }
 
 export function getPostBySlug(slug: string): Post {
@@ -46,6 +49,7 @@ export function getPostBySlug(slug: string): Post {
     date: data.date || '',
     excerpt: data.excerpt || '',
     author: data.author,
+    tags: data.tags || [],
     content,
   };
 }
@@ -61,6 +65,7 @@ export function getAllPosts(): PostMetadata[] {
         date: post.date,
         excerpt: post.excerpt,
         author: post.author,
+        tags: post.tags,
       };
     })
     .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
