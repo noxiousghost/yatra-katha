@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
-import { getAllPosts } from "@/lib/posts";
+import SearchInput from "@/components/SearchInput";
+import { getAllPosts, searchPosts } from "@/lib/posts";
 
 export const metadata = {
 	title: "Blog",
@@ -8,24 +10,28 @@ export const metadata = {
 };
 
 interface PageProps {
-	searchParams: Promise<{ tag?: string }>;
+	searchParams: Promise<{ tag?: string; q?: string }>;
 }
 
 export default async function BlogPage({ searchParams }: PageProps) {
-	const { tag: activeTag } = await searchParams;
+	const { tag: activeTag, q: query } = await searchParams;
 	const allPosts = getAllPosts();
 
 	const allTags = Array.from(
 		new Set(allPosts.flatMap((post) => post.tags || [])),
 	).sort();
 
-	const posts = activeTag
+	let posts = activeTag
 		? allPosts.filter((post) =>
 				post.tags?.some(
 					(t) => t.toLowerCase() === activeTag.toLowerCase(),
 				),
 			)
 		: allPosts;
+
+	if (query) {
+		posts = searchPosts(posts, query);
+	}
 
 	return (
 		<div className="bg-[#161616] min-h-screen">
@@ -34,14 +40,28 @@ export default async function BlogPage({ searchParams }: PageProps) {
 				<div className="flex flex-col lg:flex-row gap-16">
 					{/* Main posts — 8 cols */}
 					<main className="lg:w-8/12">
-						{activeTag && (
-							<div className="flex items-center gap-3 mb-12">
-								<span className="text-white/40 font-body text-sm">
-									Filtered by:
-								</span>
-								<span className="px-4 py-1.5 text-xs font-body bg-[#DDF160]/10 text-[#DDF160] border border-[#DDF160]/30 rounded-full">
-									{activeTag}
-								</span>
+						{(activeTag || query) && (
+							<div className="flex items-center gap-3 mb-12 flex-wrap">
+								{activeTag && (
+									<>
+										<span className="text-white/40 font-body text-sm">
+											Filtered by:
+										</span>
+										<span className="px-4 py-1.5 text-xs font-body bg-[#DDF160]/10 text-[#DDF160] border border-[#DDF160]/30 rounded-full">
+											{activeTag}
+										</span>
+									</>
+								)}
+								{query && (
+									<>
+										<span className="text-white/40 font-body text-sm">
+											{activeTag ? "matching" : "Search:"}
+										</span>
+										<span className="px-4 py-1.5 text-xs font-body bg-white/5 text-white/70 border border-white/10 rounded-full">
+											&ldquo;{query}&rdquo;
+										</span>
+									</>
+								)}
 								<Link
 									href="/blog"
 									className="text-white/30 hover:text-white text-xs font-body transition-colors ml-1"
@@ -52,9 +72,10 @@ export default async function BlogPage({ searchParams }: PageProps) {
 						)}
 
 						{posts.length === 0 && (
-							<p className="text-white/40 py-16">
-								No posts found{activeTag ? ` for tag "${activeTag}"` : ""} — add
-								markdown files to <code>content/posts/</code>
+							<p className="text-white/40 py-16 font-body">
+								No posts found
+								{query ? ` matching "${query}"` : ""}
+								{activeTag ? ` in "${activeTag}"` : ""}
 							</p>
 						)}
 
@@ -111,16 +132,9 @@ export default async function BlogPage({ searchParams }: PageProps) {
 								{/* Search */}
 								<div>
 									<h6 className="sec-label mb-4">Search</h6>
-									<div className="relative">
-										<input
-											type="text"
-											placeholder="Search posts…"
-											className="w-full bg-[#1c1c1c] border border-white/10 rounded-xl px-5 py-3 text-white placeholder-white/30 text-sm font-body outline-none focus:border-[#DDF160]/40 transition-colors"
-										/>
-										<span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-lg">
-											⌕
-										</span>
-									</div>
+									<Suspense>
+										<SearchInput />
+									</Suspense>
 								</div>
 
 								{/* Recent posts */}
