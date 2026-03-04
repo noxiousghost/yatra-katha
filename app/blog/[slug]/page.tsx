@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import ScrollReveal from "@/components/ScrollReveal";
+import ParallaxBanner from "@/components/ParallaxBanner";
 import { getPostBySlug, getPostSlugs } from "@/lib/posts";
 
 interface PageProps {
@@ -39,95 +40,81 @@ export default async function BlogPostPage({ params }: PageProps) {
 		month: "long",
 		day: "numeric",
 	});
-	const day = date.toLocaleDateString("en-US", { day: "2-digit" });
-	const month = date
-		.toLocaleDateString("en-US", { month: "short" })
-		.toUpperCase();
 
 	return (
 		<div className="bg-[#161616] min-h-screen">
 			{/* ── Page Header ─────────────────────────────────── */}
 			<header className="max-w-[1320px] mx-auto px-6 pt-40 pb-0">
-				<div className="flex flex-col lg:flex-row lg:items-start gap-8 mb-14">
-					<div className="lg:w-2/12">
-						<ScrollReveal delay={0.05}>
-							<span className="inline-block border border-white/20 rounded-full px-4 py-1.5 text-xs font-body uppercase tracking-widest text-white/60 mt-1">
-								{post!.tags?.[0] || "Article"}
-							</span>
-						</ScrollReveal>
-					</div>
+				<div className="mb-14">
+					<ScrollReveal delay={0.1}>
+						<h1 className="font-display text-[clamp(2.5rem,7vw,5rem)] font-bold leading-[0.95] text-white mb-10">
+							{post!.title}
+						</h1>
 
-					<div className="lg:w-10/12">
-						<ScrollReveal delay={0.1}>
-							<h1 className="font-display text-[clamp(2.5rem,7vw,5rem)] font-bold leading-[0.95] text-white mb-10">
-								{post!.title}
-							</h1>
-
-							<div className="flex flex-wrap items-center gap-10 pb-10 bord-bottom">
-								<div className="flex items-center gap-4">
-									<div className="w-14 h-14 rounded-full bg-[#DDF160] flex items-center justify-center shrink-0">
-										<span className="font-display font-bold text-[#161616] text-lg">
-											{(post!.author || "A").charAt(0).toUpperCase()}
-										</span>
-									</div>
-									<div>
-										<span className="block text-white/40 text-xs font-body uppercase tracking-widest mb-0.5">
-											Author
-										</span>
-										<span className="font-display font-semibold text-white text-lg">
-											{post!.author || "Author"}
-										</span>
-									</div>
+						<div className="flex flex-wrap items-center gap-10 pb-10 bord-bottom">
+							<div className="flex items-center gap-4">
+								<div className="w-14 h-14 rounded-full bg-[#DDF160] flex items-center justify-center shrink-0">
+									<span className="font-display font-bold text-[#161616] text-lg">
+										{(post!.author || "A").charAt(0).toUpperCase()}
+									</span>
 								</div>
-
 								<div>
 									<span className="block text-white/40 text-xs font-body uppercase tracking-widest mb-0.5">
-										Published
+										Author
 									</span>
 									<span className="font-display font-semibold text-white text-lg">
-										{formattedDate}
+										{post!.author || "Author"}
 									</span>
 								</div>
-
-								<Link
-									href="/blog"
-									className="ml-auto flex items-center gap-2 text-sm text-white/40 hover:text-[#DDF160] transition-colors font-body"
-								>
-									<svg
-										className="w-4 h-4 rotate-180"
-										fill="none"
-										stroke="currentColor"
-										viewBox="0 0 24 24"
-									>
-										<path
-											strokeLinecap="round"
-											strokeLinejoin="round"
-											strokeWidth={1.5}
-											d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
-										/>
-									</svg>
-									All posts
-								</Link>
 							</div>
-						</ScrollReveal>
-					</div>
+
+							<div>
+								<span className="block text-white/40 text-xs font-body uppercase tracking-widest mb-0.5">
+									Published
+								</span>
+								<span className="font-display font-semibold text-white text-lg">
+									{formattedDate}
+								</span>
+							</div>
+
+							<Link
+								href="/blog"
+								className="ml-auto flex items-center gap-2 text-sm text-white/40 hover:text-[#DDF160] transition-colors font-body"
+							>
+								<svg
+									className="w-4 h-4 rotate-180"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={1.5}
+										d="M7 11.5H17M17 11.5L12.5 7M17 11.5L12.5 16"
+									/>
+								</svg>
+								All posts
+							</Link>
+						</div>
+					</ScrollReveal>
 				</div>
 			</header>
 
-			{/* ── Hero Image (pill shape) ──────────────────────── */}
+			{/* ── Hero Image ──────────────────────────────────── */}
 			<ScrollReveal delay={0.15}>
 				<div className="max-w-[1320px] mx-auto px-6 mb-20">
-					<div className="overflow-hidden rounded-[60px] h-[420px] md:h-[560px] bg-[#1c1c1c] relative">
-						<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] via-[#202020] to-[#252525] flex items-center justify-center">
-							<span className="font-display text-[12rem] font-bold text-white/[0.03] leading-none block">
-								{post!.title.charAt(0)}
-							</span>
+					{post!.banner ? (
+						<ParallaxBanner src={post!.banner} alt={post!.title} />
+					) : (
+						<div className="overflow-hidden rounded-[60px] h-[420px] md:h-[560px] bg-[#1c1c1c]">
+							<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] via-[#202020] to-[#252525] flex items-center justify-center">
+								<span className="font-display text-[12rem] font-bold text-white/[0.03] leading-none block">
+									{post!.title.charAt(0)}
+								</span>
+							</div>
 						</div>
-						<div className="absolute bottom-8 right-8 date-badge scale-125 origin-bottom-right">
-							<span className="day">{day}</span>
-							<span className="month">{month}</span>
-						</div>
-					</div>
+					)}
 				</div>
 			</ScrollReveal>
 
@@ -136,8 +123,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 				<div className="max-w-[1320px] mx-auto px-6 mb-20">
 					<div className="lg:w-8/12 lg:mx-auto">
 						<div
-							className="prose-mivon
-                prose prose-invert prose-lg max-w-none
+							className="prose prose-invert prose-lg max-w-none
                 prose-p:text-white/60 prose-p:font-body prose-p:leading-relaxed prose-p:text-[1.1rem]
                 prose-h2:font-display prose-h2:text-white prose-h2:font-bold prose-h2:text-3xl prose-h2:mt-14 prose-h2:mb-5
                 prose-h3:font-display prose-h3:text-white prose-h3:font-semibold prose-h3:mt-10 prose-h3:mb-4

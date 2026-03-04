@@ -11,6 +11,7 @@ export interface PostMetadata {
 	slug: string;
 	author?: string;
 	tags?: string[];
+	banner?: string;
 }
 
 export interface Post extends PostMetadata {
@@ -50,6 +51,7 @@ export function getPostBySlug(slug: string): Post {
 		excerpt: data.excerpt || "",
 		author: data.author,
 		tags: data.tags || [],
+		banner: data.banner,
 		content,
 	};
 }
@@ -66,6 +68,7 @@ export function getAllPosts(): PostMetadata[] {
 				excerpt: post.excerpt,
 				author: post.author,
 				tags: post.tags,
+				banner: post.banner,
 			};
 		})
 		.sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
