@@ -146,12 +146,13 @@ export default async function BlogPostPage({ params }: PageProps) {
 							<div className="flex items-center gap-3">
 								<span className="text-white/30 text-sm font-body">Tags:</span>
 								{(post!.tags || ["Blog"]).map((tag: string) => (
-									<span
+									<Link
 										key={tag}
-										className="px-4 py-1.5 text-xs font-body border border-white/10 rounded-full text-white/50 hover:border-[#DDF160]/40 hover:text-[#DDF160] transition-all cursor-pointer"
+										href={`/blog?tag=${encodeURIComponent(tag)}`}
+										className="px-4 py-1.5 text-xs font-body border border-white/10 rounded-full text-white/50 hover:border-[#DDF160]/40 hover:text-[#DDF160] transition-all"
 									>
 										{tag}
-									</span>
+									</Link>
 								))}
 							</div>
 							<div className="flex items-center gap-3 text-white/30 text-sm font-body">

@@ -7,8 +7,25 @@ export const metadata = {
 	description: "Thoughts, stories, and ideas about web development.",
 };
 
-export default function BlogPage() {
-	const posts = getAllPosts();
+interface PageProps {
+	searchParams: Promise<{ tag?: string }>;
+}
+
+export default async function BlogPage({ searchParams }: PageProps) {
+	const { tag: activeTag } = await searchParams;
+	const allPosts = getAllPosts();
+
+	const allTags = Array.from(
+		new Set(allPosts.flatMap((post) => post.tags || [])),
+	).sort();
+
+	const posts = activeTag
+		? allPosts.filter((post) =>
+				post.tags?.some(
+					(t) => t.toLowerCase() === activeTag.toLowerCase(),
+				),
+			)
+		: allPosts;
 
 	return (
 		<div className="bg-[#161616] min-h-screen">
@@ -17,64 +34,74 @@ export default function BlogPage() {
 				<div className="flex flex-col lg:flex-row gap-16">
 					{/* Main posts — 8 cols */}
 					<main className="lg:w-8/12">
+						{activeTag && (
+							<div className="flex items-center gap-3 mb-12">
+								<span className="text-white/40 font-body text-sm">
+									Filtered by:
+								</span>
+								<span className="px-4 py-1.5 text-xs font-body bg-[#DDF160]/10 text-[#DDF160] border border-[#DDF160]/30 rounded-full">
+									{activeTag}
+								</span>
+								<Link
+									href="/blog"
+									className="text-white/30 hover:text-white text-xs font-body transition-colors ml-1"
+								>
+									✕ Clear
+								</Link>
+							</div>
+						)}
+
 						{posts.length === 0 && (
 							<p className="text-white/40 py-16">
-								No posts yet — add markdown files to <code>content/posts/</code>
+								No posts found{activeTag ? ` for tag "${activeTag}"` : ""} — add
+								markdown files to <code>content/posts/</code>
 							</p>
 						)}
 
-						{posts.map((post, index) => {
-							const date = new Date(post.date);
-							const day = date.toLocaleDateString("en-US", { day: "2-digit" });
-							const month = date
-								.toLocaleDateString("en-US", { month: "short" })
-								.toUpperCase();
-
-							return (
-								<ScrollReveal
-									key={post.slug}
-									delay={index * 0.08}
-									className="mb-20"
-								>
-									<article className="group">
-										<Link href={`/blog/${post.slug}`}>
-											<div className="blog-img-wrap h-[420px] mb-6 bg-[#1c1c1c]">
-												{post.banner ? (
-													<img
-														src={post.banner}
-														alt={post.title}
-														className="w-full h-full object-cover"
-													/>
-												) : (
-													<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] via-[#222] to-[#252525] flex items-center justify-center">
-														<span className="font-display text-[8rem] font-bold text-white/[0.04]">
-															{post.title.charAt(0)}
-														</span>
-													</div>
-												)}
-											</div>
-										</Link>
-
-										<div className="flex items-center gap-4 text-xs text-white/40 uppercase tracking-widest mb-4 font-body">
-											<span className="text-[#DDF160]/70">·</span>
-											<span>{post.tags?.[0] || "Development"}</span>
-											<span className="opacity-40">·</span>
-											<span>By {post.author || "Author"}</span>
+						{posts.map((post, index) => (
+							<ScrollReveal
+								key={post.slug}
+								delay={index * 0.08}
+								className="mb-20"
+							>
+								<article className="group">
+									<Link href={`/blog/${post.slug}`}>
+										<div className="blog-img-wrap h-[420px] mb-6 bg-[#1c1c1c]">
+											{post.banner ? (
+												<img
+													src={post.banner}
+													alt={post.title}
+													className="w-full h-full object-cover"
+												/>
+											) : (
+												<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] via-[#222] to-[#252525] flex items-center justify-center">
+													<span className="font-display text-[8rem] font-bold text-white/[0.04]">
+														{post.title.charAt(0)}
+													</span>
+												</div>
+											)}
 										</div>
+									</Link>
 
-										<h2 className="font-display text-3xl font-bold text-white group-hover:text-[#DDF160] transition-colors duration-300 leading-tight mb-3">
-											<Link href={`/blog/${post.slug}`}>{post.title}</Link>
-										</h2>
+									<div className="flex items-center gap-4 text-xs text-white/40 uppercase tracking-widest mb-4 font-body">
+										<span className="text-[#DDF160]/70">·</span>
+										<span>{post.tags?.[0] || "Development"}</span>
+										<span className="opacity-40">·</span>
+										<span>By {post.author || "Author"}</span>
+									</div>
 
-										{post.excerpt && (
-											<p className="text-white/50 font-body leading-relaxed text-lg">
-												{post.excerpt}
-											</p>
-										)}
-									</article>
-								</ScrollReveal>
-							);
-						})}
+									<h2 className="font-display text-3xl font-bold text-white group-hover:text-[#DDF160] transition-colors duration-300 leading-tight mb-3">
+										<Link href={`/blog/${post.slug}`}>{post.title}</Link>
+									</h2>
+
+									{post.excerpt && (
+										<p className="text-white/50 font-body leading-relaxed text-lg">
+											{post.excerpt}
+										</p>
+									)}
+								</article>
+							</ScrollReveal>
+						))}
 					</main>
 
 					{/* Sidebar — 4 cols */}
@@ -100,7 +127,7 @@ export default function BlogPage() {
 								<div>
 									<h6 className="sec-label mb-6">Recent Posts</h6>
 									<div className="space-y-5">
-										{posts.slice(0, 4).map((post) => (
+										{allPosts.slice(0, 4).map((post) => (
 											<Link
 												key={post.slug}
 												href={`/blog/${post.slug}`}
@@ -121,21 +148,23 @@ export default function BlogPage() {
 								<div>
 									<h6 className="sec-label mb-4">Tags</h6>
 									<div className="flex flex-wrap gap-2">
-										{[
-											"React",
-											"TypeScript",
-											"Next.js",
-											"CSS",
-											"Design",
-											"Web Dev",
-										].map((tag) => (
-											<span
-												key={tag}
-												className="px-4 py-2 text-xs font-body text-white/50 border border-white/10 rounded-full hover:border-[#DDF160]/40 hover:text-[#DDF160] cursor-pointer transition-all"
-											>
-												{tag}
-											</span>
-										))}
+										{allTags.map((tag) => {
+											const isActive =
+												activeTag?.toLowerCase() === tag.toLowerCase();
+											return (
+												<Link
+													key={tag}
+													href={isActive ? "/blog" : `/blog?tag=${encodeURIComponent(tag)}`}
+													className={`px-4 py-2 text-xs font-body rounded-full transition-all ${
+														isActive
+															? "bg-[#DDF160] text-[#161616] border border-[#DDF160]"
+															: "text-white/50 border border-white/10 hover:border-[#DDF160]/40 hover:text-[#DDF160]"
+													}`}
+												>
+													{tag}
+												</Link>
+											);
+										})}
 									</div>
 								</div>
 							</div>
