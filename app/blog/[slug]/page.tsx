@@ -124,6 +124,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 					<div className="lg:w-8/12 lg:mx-auto">
 						<div
 							className="prose prose-invert prose-lg max-w-none
+                prose-h1:hidden
                 prose-p:text-white/60 prose-p:font-body prose-p:leading-relaxed prose-p:text-[1.1rem]
                 prose-h2:font-display prose-h2:text-white prose-h2:font-bold prose-h2:text-3xl prose-h2:mt-14 prose-h2:mb-5
                 prose-h3:font-display prose-h3:text-white prose-h3:font-semibold prose-h3:mt-10 prose-h3:mb-4

@@ -3,6 +3,11 @@ title: "React Best Practices for 2024"
 date: "2024-02-01"
 excerpt: "Discover the latest React best practices to write clean, efficient, and maintainable code."
 author: "Sarah Johnson"
+banner: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1400&h=700&fit=crop"
+tags:
+  - React
+  - JavaScript
+  - Best Practices
 ---
 
 # React Best Practices for 2024

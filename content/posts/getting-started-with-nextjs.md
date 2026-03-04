@@ -3,6 +3,11 @@ title: 'Getting Started with Next.js'
 date: '2024-01-15'
 excerpt: 'Learn how to build modern web applications with Next.js, the React framework for production.'
 author: 'John Doe'
+banner: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&h=700&fit=crop'
+tags:
+  - Next.js
+  - React
+  - Web Development
 ---
 
 # Getting Started with Next.js

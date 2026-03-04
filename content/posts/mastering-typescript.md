@@ -3,6 +3,11 @@ title: "Mastering TypeScript: A Comprehensive Guide"
 date: "2024-01-20"
 excerpt: "Dive deep into TypeScript and learn how to write type-safe code that scales with your application."
 author: "Jane Smith"
+banner: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=1400&h=700&fit=crop"
+tags:
+  - TypeScript
+  - JavaScript
+  - Programming
 ---
 
 # Mastering TypeScript: A Comprehensive Guide

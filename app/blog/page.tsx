@@ -39,15 +39,19 @@ export default function BlogPage() {
 									<article className="group">
 										<Link href={`/blog/${post.slug}`}>
 											<div className="blog-img-wrap h-[420px] mb-6 bg-[#1c1c1c]">
-												<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] via-[#222] to-[#252525] flex items-center justify-center">
-													<span className="font-display text-[8rem] font-bold text-white/[0.04]">
-														{post.title.charAt(0)}
-													</span>
-												</div>
-												<div className="date-badge">
-													<span className="day">{day}</span>
-													<span className="month">{month}</span>
-												</div>
+												{post.banner ? (
+													<img
+														src={post.banner}
+														alt={post.title}
+														className="w-full h-full object-cover"
+													/>
+												) : (
+													<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] via-[#222] to-[#252525] flex items-center justify-center">
+														<span className="font-display text-[8rem] font-bold text-white/[0.04]">
+															{post.title.charAt(0)}
+														</span>
+													</div>
+												)}
 											</div>
 										</Link>
 

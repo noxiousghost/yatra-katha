@@ -188,15 +188,19 @@ export default function Home() {
 								<article className="group">
 									<Link href={`/blog/${post.slug}`}>
 										<div className="blog-img-wrap h-[280px] mb-5 bg-[#1c1c1c]">
-											<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] to-[#252525] flex items-center justify-center">
-												<span className="font-display text-6xl font-bold text-white/5">
-													{post.title.charAt(0)}
-												</span>
-											</div>
-											<div className="date-badge">
-												<span className="day">{day}</span>
-												<span className="month">{month}</span>
-											</div>
+											{post.banner ? (
+												<img
+													src={post.banner}
+													alt={post.title}
+													className="w-full h-full object-cover"
+												/>
+											) : (
+												<div className="w-full h-full bg-gradient-to-br from-[#1c1c1c] to-[#252525] flex items-center justify-center">
+													<span className="font-display text-6xl font-bold text-white/5">
+														{post.title.charAt(0)}
+													</span>
+												</div>
+											)}
 										</div>
 									</Link>
 
