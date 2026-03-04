@@ -5,10 +5,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev      # Start dev server (Next.js)
-npm run build    # Production build
-npm run start    # Start production server
-npm run lint     # ESLint (next/core-web-vitals)
+bun run dev      # Start dev server (Next.js)
+bun run build    # Production build
+bun run start    # Start production server
+bun run lint     # Biome check (lint + format)
+bun run lint:fix # Biome check with auto-fix
 ```
 
 ## Architecture
