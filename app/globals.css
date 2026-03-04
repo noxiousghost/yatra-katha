@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* ============================================================
    Mivon Design System — CSS Custom Properties
@@ -224,7 +225,7 @@ h6 {
    Blog Detail — Drop Cap
    ============================================================ */
 
-.prose-mivon p:first-of-type::first-letter {
+.prose-mivon > p:first-of-type::first-letter {
 	font-family: var(--font-display);
 	font-size: 5em;
 	font-weight: 700;
@@ -232,6 +233,11 @@ h6 {
 	line-height: 0.8;
 	margin: 4px 12px 0 0;
 	color: #ddf160;
+}
+
+/* Hide duplicate h1 from MDX content (title is already in the page header) */
+.prose-mivon > h1:first-child {
+	display: none;
 }
 
 /* ============================================================
