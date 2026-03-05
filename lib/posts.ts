@@ -56,47 +56,27 @@ export function getPostBySlug(slug: string): Post {
 	};
 }
 
-/**
- * Fuzzy match: checks if all characters in the query appear in order within the target.
- * Returns a score (lower is better) or -1 if no match.
- */
-function fuzzyScore(target: string, query: string): number {
-	const t = target.toLowerCase();
-	const q = query.toLowerCase();
-	let ti = 0;
-	let score = 0;
-	for (let qi = 0; qi < q.length; qi++) {
-		const found = t.indexOf(q[qi], ti);
-		if (found === -1) return -1;
-		score += found - ti; // penalize gaps
-		ti = found + 1;
-	}
-	return score;
-}
-
 export function searchPosts(
 	posts: PostMetadata[],
 	query: string,
 ): PostMetadata[] {
-	const q = query.trim();
+	const q = query.trim().toLowerCase();
 	if (!q) return posts;
 
-	const scored = posts
-		.map((post) => {
-			const fields = [
-				post.title,
-				post.excerpt,
-				post.author || "",
-				...(post.tags || []),
-			].join(" ");
+	const words = q.split(/\s+/).filter(Boolean);
 
-			const score = fuzzyScore(fields, q);
-			return { post, score };
-		})
-		.filter((item) => item.score !== -1)
-		.sort((a, b) => a.score - b.score);
+	return posts.filter((post) => {
+		const haystack = [
+			post.title,
+			post.excerpt,
+			post.author || "",
+			...(post.tags || []),
+		]
+			.join(" ")
+			.toLowerCase();
 
-	return scored.map((item) => item.post);
+		return words.every((word) => haystack.includes(word));
+	});
 }
 
 export function getAllPosts(): PostMetadata[] {
